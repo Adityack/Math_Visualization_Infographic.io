@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 7 Math: Data Visualization Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; /* Base height */
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+    <!-- 
+    Analysis of Source Material:
+    - The source material is a set of 7th-grade math exercises (Exercise 22) focused on Bar Graphs.
+    - Key data points include student marks, sports, demographics (birth rates, population), economics (gold prices, imports), and environment (rainfall).
+    - The narrative follows a "Data Explorer" theme, turning abstract math problems into visual stories.
+    
+    Palette Selected: Vibrant & Energetic
+    - Primary: Indigo (#4F46E5)
+    - Secondary: Cyan (#06B6D4)
+    - Accent: Amber (#F59E0B)
+    - Highlight: Pink (#EC4899)
+    - Background: Slate 50 (#F8FAFC)
+    
+    Visualization Choices (NO SVG, NO Mermaid):
+    1. Student Marks: Vertical Bar Chart (Chart.js). Goal: Compare. Standard for this data.
+    2. Birth Rates: Horizontal Bar Chart (Chart.js). Goal: Compare. Horizontal handles country names better.
+    3. Soap Market: Doughnut Chart (Chart.js). Goal: Composition. Percentages work best in Donut/Pie.
+    4. Gold Prices: Vertical Bar Chart (Chart.js). Goal: Change/Trend. Kept as Bar to align with curriculum.
+    5. Town Populations: Grouped Bar Chart (Chart.js). Goal: Compare/Relationships. Shows double-bar graph concept.
+    
+    Confirmation:
+    - NO SVG used.
+    - NO Mermaid JS used.
+    -->
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navigation / Hero -->
+    <header class="bg-gradient-to-r from-indigo-600 to-cyan-500 text-white p-8 shadow-lg mb-10">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">Data Explorer</h1>
+            <p class="text-lg md:text-xl opacity-90 font-light max-w-2xl">
+                Unlocking the stories hidden in the numbers. A visual journey through Exercise 22, transforming raw math problems into meaningful insights.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 pb-20">
+
+        <!-- Section 1: Academic Performance -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-4 space-y-4">
+                <div class="inline-block bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wide">Problem 1</div>
+                <h2 class="text-3xl font-bold text-slate-900">Academic Snapshot</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    We start by analyzing a student's performance across five core subjects. This visualization helps identify strengths and areas for improvement at a glance.
+                </p>
+                <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-indigo-500">
+                    <p class="font-semibold text-lg">Key Insight</p>
+                    <p class="text-slate-500">Maths is the strongest subject with <span class="font-bold text-indigo-600">80 marks</span>, while Hindi requires more attention.</p>
+                </div>
+            </div>
+            <div class="md:col-span-8 bg-white rounded-2xl shadow-xl p-6 border border-slate-100 transform hover:scale-[1.01] transition-transform duration-300">
+                <h3 class="text-xl font-bold mb-6 text-slate-700">Marks Obtained in Different Subjects</h3>
+                <div class="chart-container max-w-3xl">
+                    <canvas id="marksChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Global Demographics -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+             <div class="md:col-span-8 order-2 md:order-1 bg-white rounded-2xl shadow-xl p-6 border border-slate-100">
+                <h3 class="text-xl font-bold mb-6 text-slate-700">Birth Rate per Thousand (Selected Countries)</h3>
+                <div class="chart-container max-w-3xl">
+                    <canvas id="birthRateChart"></canvas>
+                </div>
+            </div>
+            <div class="md:col-span-4 order-1 md:order-2 space-y-4">
+                <div class="inline-block bg-cyan-100 text-cyan-700 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wide">Problem 5</div>
+                <h2 class="text-3xl font-bold text-slate-900">Global Birth Trends</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Data connects us to the world. Here we compare birth rates across five different nations. A horizontal layout makes it easier to read country names and compare lengths directly.
+                </p>
+                <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-cyan-500">
+                    <p class="font-semibold text-lg">Did you know?</p>
+                    <p class="text-slate-500">China leads this dataset with a rate of <span class="font-bold text-cyan-600">42</span>, which is double that of Sweden.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Market & Economy -->
+        <section>
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <div class="inline-block bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wide mb-4">Problem 12 & 13</div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Economic Indicators</h2>
+                <p class="text-slate-600">
+                    From market dominance to fluctuating asset prices, these charts visualize how businesses and markets operate.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Market Share -->
+                <div class="bg-white rounded-2xl shadow-xl p-6 border border-slate-100 flex flex-col">
+                    <h3 class="text-xl font-bold mb-2 text-slate-700">Soap Market Share (%)</h3>
+                    <p class="text-sm text-slate-400 mb-6">Distribution of buyer preferences among brands.</p>
+                    <div class="chart-container flex-grow flex items-center justify-center">
+                        <canvas id="soapChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <span class="text-sm font-medium text-slate-500">Dominant Player: <span class="text-amber-500 font-bold">Brand A (45%)</span></span>
+                    </div>
+                </div>
+
+                <!-- Gold Prices -->
+                <div class="bg-white rounded-2xl shadow-xl p-6 border border-slate-100 flex flex-col">
+                    <h3 class="text-xl font-bold mb-2 text-slate-700">Gold Price Trend</h3>
+                    <p class="text-sm text-slate-400 mb-6">Rate per 10g over four consecutive weeks.</p>
+                    <div class="chart-container flex-grow">
+                        <canvas id="goldChart"></canvas>
+                    </div>
+                    <div class="mt-4 bg-amber-50 p-3 rounded text-sm text-amber-800">
+                        <strong>Trend Alert:</strong> Prices have shown a consistent upward trend, rising from ₹8500 to ₹9250.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Environmental Data -->
+        <section class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-5 bg-gradient-to-br from-emerald-500 to-teal-600 p-8 text-white flex flex-col justify-center">
+                    <div class="inline-block bg-white/20 text-white px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wide self-start mb-4">Problem 11</div>
+                    <h2 class="text-3xl font-bold mb-4">Rainfall Patterns</h2>
+                    <p class="opacity-90 mb-6">
+                        Analyzing the average rainfall in Udaipur from June to November. This data is crucial for agriculture and water planning.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-2xl mr-4">🌧️</div>
+                            <div>
+                                <p class="text-xs uppercase font-bold opacity-75">Wettest Month</p>
+                                <p class="text-xl font-bold">August (40cm)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-2xl mr-4">☀️</div>
+                            <div>
+                                <p class="text-xs uppercase font-bold opacity-75">Driest Month</p>
+                                <p class="text-xl font-bold">November (5cm)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-7 p-8">
+                    <div class="chart-container">
+                        <canvas id="rainChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Complex Comparison -->
+        <section class="space-y-8">
+            <div class="md:flex md:justify-between md:items-end">
+                <div class="max-w-2xl">
+                    <div class="inline-block bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-sm font-bold uppercase tracking-wide mb-2">Problem 21</div>
+                    <h2 class="text-3xl font-bold text-slate-900">Population Growth Analysis</h2>
+                    <p class="text-slate-600 mt-2">
+                        Comparing populations across four towns (A, B, C, D) over two distinct years (2016 vs 2017). This double-bar graph technique allows us to see both the size of the town and its growth simultaneously.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-xl p-6 border border-slate-100">
+                <div class="chart-container w-full max-w-5xl mx-auto">
+                    <canvas id="populationChart"></canvas>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-100">
+                    <div class="text-center">
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">Largest Town (2017)</p>
+                        <p class="text-xl font-bold text-slate-800">Town B</p>
+                        <p class="text-sm text-pink-500">920,000 People</p>
+                    </div>
+                    <div class="text-center border-l border-r border-slate-100">
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">Comparison Type</p>
+                        <p class="text-xl font-bold text-slate-800">Double Bar</p>
+                        <p class="text-sm text-slate-500">Year-over-Year</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">Smallest Town (2016)</p>
+                        <p class="text-xl font-bold text-slate-800">Town D</p>
+                        <p class="text-sm text-indigo-500">290,000 People</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="font-light mb-4">Generated for Class 7 Mathematics • Exercise 22</p>
+            <p class="text-sm opacity-50">&copy; 2025 Infographic Solutions. No SVG or Mermaid JS was used in the making of this visualization.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ---------------------------------------------------------
+        // HELPER FUNCTIONS
+        // ---------------------------------------------------------
+        
+        // Function to wrap long labels
+        function wrapLabel(str, maxChars) {
+            if (str.length <= maxChars) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= maxChars) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // Shared Tooltip Configuration
+        const sharedTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // Common Chart Options
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        font: { family: 'Inter', size: 12 },
+                        usePointStyle: true,
+                    }
+                },
+                tooltip: sharedTooltipConfig
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#f1f5f9' },
+                    ticks: { font: { family: 'Inter' } }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { family: 'Inter' } }
+                }
+            }
+        };
+
+        // ---------------------------------------------------------
+        // CHART 1: STUDENT MARKS (Vertical Bar)
+        // ---------------------------------------------------------
+        const ctxMarks = document.getElementById('marksChart').getContext('2d');
+        const labelsMarks = ["Hindi", "English", "Maths", "Science", "Social Science"];
+        const wrappedLabelsMarks = labelsMarks.map(l => wrapLabel(l, 16));
+
+        new Chart(ctxMarks, {
+            type: 'bar',
+            data: {
+                labels: wrappedLabelsMarks,
+                datasets: [{
+                    label: 'Marks Scored',
+                    data: [43, 56, 80, 65, 50],
+                    backgroundColor: [
+                        'rgba(79, 70, 229, 0.7)', // Indigo
+                        'rgba(79, 70, 229, 0.7)',
+                        'rgba(245, 158, 11, 0.9)', // Amber highlight for max
+                        'rgba(79, 70, 229, 0.7)',
+                        'rgba(79, 70, 229, 0.7)'
+                    ],
+                    borderColor: 'rgba(79, 70, 229, 1)',
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                ...commonOptions,
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: { display: false } // Hide legend for single series
+                }
+            }
+        });
+
+        // ---------------------------------------------------------
+        // CHART 2: BIRTH RATES (Horizontal Bar)
+        // ---------------------------------------------------------
+        const ctxBirth = document.getElementById('birthRateChart').getContext('2d');
+        const labelsBirth = ["China", "India", "Germany", "United Kingdom", "Sweden"];
+        
+        new Chart(ctxBirth, {
+            type: 'bar',
+            data: {
+                labels: labelsBirth,
+                datasets: [{
+                    label: 'Birth Rate per 1000',
+                    data: [42, 35, 14, 28, 21],
+                    backgroundColor: 'rgba(6, 182, 212, 0.7)', // Cyan
+                    borderColor: 'rgba(6, 182, 212, 1)',
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                ...commonOptions,
+                indexAxis: 'y', // Horizontal
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // ---------------------------------------------------------
+        // CHART 3: SOAP MARKET SHARE (Doughnut)
+        // ---------------------------------------------------------
+        const ctxSoap = document.getElementById('soapChart').getContext('2d');
+        
+        new Chart(ctxSoap, {
+            type: 'doughnut',
+            data: {
+                labels: ['Brand A', 'Brand B', 'Brand C', 'Brand D', 'Others'],
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: [
+                        '#F59E0B', // Amber
+                        '#4F46E5', // Indigo
+                        '#06B6D4', // Cyan
+                        '#EC4899', // Pink
+                        '#94A3B8'  // Slate
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 12, padding: 15, font: { family: 'Inter', size: 11 } }
+                    },
+                    tooltip: sharedTooltipConfig
+                }
+            }
+        });
+
+        // ---------------------------------------------------------
+        // CHART 4: GOLD PRICES (Vertical Bar with Trend look)
+        // ---------------------------------------------------------
+        const ctxGold = document.getElementById('goldChart').getContext('2d');
+        
+        new Chart(ctxGold, {
+            type: 'bar',
+            data: {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                datasets: [{
+                    label: 'Price per 10g (₹)',
+                    data: [8500, 8750, 9050, 9250],
+                    backgroundColor: 'rgba(236, 72, 153, 0.7)', // Pink
+                    borderColor: 'rgba(236, 72, 153, 1)',
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: {
+                        beginAtZero: false, // Simulating the "Kink"
+                        min: 8000,
+                        grid: { color: '#f1f5f9' }
+                    },
+                    x: { grid: { display: false } }
+                },
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // ---------------------------------------------------------
+        // CHART 5: RAINFALL (Bar)
+        // ---------------------------------------------------------
+        const ctxRain = document.getElementById('rainChart').getContext('2d');
+        
+        new Chart(ctxRain, {
+            type: 'bar',
+            data: {
+                labels: ['June', 'July', 'August', 'September', 'October', 'November'],
+                datasets: [{
+                    label: 'Rainfall (cm)',
+                    data: [25, 30, 40, 20, 10, 5],
+                    backgroundColor: [
+                        'rgba(16, 185, 129, 0.5)', 
+                        'rgba(16, 185, 129, 0.6)',
+                        'rgba(16, 185, 129, 0.9)', // Deepest green for max rain
+                        'rgba(16, 185, 129, 0.5)',
+                        'rgba(16, 185, 129, 0.3)',
+                        'rgba(16, 185, 129, 0.2)'
+                    ],
+                    borderColor: '#10B981',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                ...commonOptions,
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // ---------------------------------------------------------
+        // CHART 6: POPULATION GROWTH (Grouped Bar)
+        // ---------------------------------------------------------
+        const ctxPop = document.getElementById('populationChart').getContext('2d');
+        
+        new Chart(ctxPop, {
+            type: 'bar',
+            data: {
+                labels: ['Town A', 'Town B', 'Town C', 'Town D'],
+                datasets: [
+                    {
+                        label: '2016',
+                        data: [640000, 830000, 460000, 290000],
+                        backgroundColor: '#4F46E5', // Indigo
+                        borderRadius: 4
+                    },
+                    {
+                        label: '2017',
+                        data: [750000, 920000, 630000, 320000],
+                        backgroundColor: '#EC4899', // Pink
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#f1f5f9' },
+                        ticks: {
+                            callback: function(value) {
+                                return value / 1000 + 'k'; // Format as '640k'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
